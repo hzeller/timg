@@ -332,6 +332,18 @@ The terminal in [vscode] to display images in high-resolution, you
 need to enable the _Terminal > Integrated: Enable Images_ setting in vscode.
 Otherwise you have to explicitly choose `-pq` to show the 'block' images.
 
+#### Mobile SSH
+[Mobile SSH](https://mobile-ssh.github.io/docs/terminal/#shell-integration-and-inline-images)
+documents Kitty graphics support on Android and iOS. In a plain SSH session,
+run `timg` on the remote host and select Kitty output explicitly:
+
+```bash
+timg -pk image.png
+```
+
+The image file stays on the remote host; its image data travels through the
+terminal connection to the phone.
+
 #### In tmux
 The terminal multiplexer `tmux` prevents high-resolution images as it filters
 out the escape codes.
