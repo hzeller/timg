@@ -238,7 +238,8 @@ TermGraphicsInfo QuerySupportedGraphicsProtocol() {
 
     const char *const term = getenv("TERM");
     if (term && ((strcmp(term, "xterm-kitty") == 0) ||
-                 (strcmp(term, "xterm-ghostty") == 0))) {
+                 (strcmp(term, "xterm-ghostty") == 0) ||
+                 (strcmp(term, "xterm-witty") == 0))) {
         result.preferred_graphics = GraphicsProtocol::kKitty;
         // Fall through, as we still have to determine if we're in tmux
     }
@@ -291,6 +292,9 @@ TermGraphicsInfo QuerySupportedGraphicsProtocol() {
                           result.preferred_graphics = GraphicsProtocol::kKitty;
                       }
                       if (find_str(data, len, "ghostty")) {
+                          result.preferred_graphics = GraphicsProtocol::kKitty;
+                      }
+                      if (find_str(data, len, "witty")) {
                           result.preferred_graphics = GraphicsProtocol::kKitty;
                       }
                       if (find_str(data, len, "mlterm")) {
